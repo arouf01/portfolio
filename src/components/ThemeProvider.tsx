@@ -60,14 +60,41 @@ function remove(key: string) {
 let transitionTimer: ReturnType<typeof setTimeout> | undefined;
 function apply(hex: string, mode: Mode, animate: boolean) {
   const el = document.documentElement;
-  if (animate) {
-    el.classList.add("theme-transition");
-    clearTimeout(transitionTimer);
-    transitionTimer = setTimeout(
-      () => el.classList.remove("theme-transition"),
-      360,
-    );
+  if (!animate) {
+    paint(hex, mode);
+    return;
   }
+
+  // Light/dark switch: fade the new page in over the old one (View Transitions).
+  const modeChanges = el.classList.contains("dark") !== (mode === "dark");
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (modeChanges && !reduce && typeof document.startViewTransition === "function") {
+    document
+      .startViewTransition(() => paint(hex, mode))
+      .ready.then(() => {
+        el.animate(
+          { opacity: [0, 1] },
+          { duration: 400, easing: "ease-out", pseudoElement: "::view-transition-new(root)" },
+        );
+      })
+      .catch(() => {
+        /* skipped (e.g. hidden tab or a newer switch); the theme still applies */
+      });
+    return;
+  }
+
+  // Colour changes, and browsers without View Transitions: transition colours.
+  el.classList.add("theme-transition");
+  clearTimeout(transitionTimer);
+  transitionTimer = setTimeout(
+    () => el.classList.remove("theme-transition"),
+    360,
+  );
+  paint(hex, mode);
+}
+
+function paint(hex: string, mode: Mode) {
+  const el = document.documentElement;
   const [h, s, l] = hexToHsl(hex);
   el.style.setProperty("--primary-h", String(h));
   el.style.setProperty("--primary-s", `${s}%`);

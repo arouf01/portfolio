@@ -157,8 +157,17 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
-  /* Smooth cross-fade when the palette or light/dark mode changes. The class is
-     added by the theme controller only for ~360ms. */
+  /* Light/dark switch: ThemeProvider fades the new snapshot in, so turn off the
+     browser's default view-transition animation and blending. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  /* Smooth colour change when the palette changes (and for light/dark in
+     browsers without View Transitions). Added by the theme controller only for
+     ~360ms. */
   .theme-transition,
   .theme-transition *,
   .theme-transition *::before,
