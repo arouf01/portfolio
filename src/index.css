@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -43,23 +43,23 @@
     );
 
     /* Neutrals — cool, lightly blue-tinted; constant regardless of brand hue. */
-    --background: 214 44% 98%;
-    --foreground: 216 40% 14%;
+    --background: var(--primary-h) 45% 98.5%;
+    --foreground: 245 28% 13%;
 
     --card: 0 0% 100%;
-    --card-foreground: 216 40% 14%;
+    --card-foreground: 245 28% 13%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 216 40% 14%;
+    --popover-foreground: 245 28% 13%;
 
-    --muted: 214 32% 96%;
-    --muted-foreground: 216 14% 44%;
+    --muted: var(--primary-h) 40% 96%;
+    --muted-foreground: 245 11% 41%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 28% 90%;
-    --input: 214 28% 90%;
+    --border: var(--primary-h) 30% 90%;
+    --input: var(--primary-h) 30% 88%;
     --ring: var(--primary);
 
     /* Interaction shades derived from the brand color (follow the picker). */
@@ -81,6 +81,10 @@
 
     color-scheme: light;
     --radius: 0.875rem;
+
+    /* Warm accent, offset from the brand hue so it follows the picker. */
+    --warm: calc(var(--primary-h) + 68) 82% 58%;
+
 
     /* Portfolio utility tokens — derived from the brand hue so gradient-text /
        gradient-bg / shadow utilities follow the theme picker. */
@@ -110,23 +114,23 @@
   .dark {
     /* Dark mode — deep blue-black neutrals. Brand vars inherit from :root so
        the selected primary stays identical across light and dark. */
-    --background: 216 42% 7%;
+    --background: var(--primary-h) 28% 6.5%;
     --foreground: 210 20% 98%;
 
-    --card: 216 38% 11%;
+    --card: var(--primary-h) 24% 10%;
     --card-foreground: 210 20% 98%;
 
-    --popover: 216 38% 11%;
+    --popover: var(--primary-h) 24% 10%;
     --popover-foreground: 210 20% 98%;
 
-    --muted: 216 30% 16%;
-    --muted-foreground: 214 16% 66%;
+    --muted: var(--primary-h) 20% 15%;
+    --muted-foreground: 240 12% 69%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 216 26% 20%;
-    --input: 216 26% 20%;
+    --border: var(--primary-h) 20% 19%;
+    --input: var(--primary-h) 20% 22%;
 
     --primary-subtle: var(--primary-h) var(--primary-s) 22%;
     --success: 152 55% 48%;
@@ -194,7 +198,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Sora', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
   }
 
   ::selection {
@@ -244,7 +248,27 @@
 @layer utilities {
   .gradient-text {
     @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
+    background-image: linear-gradient(
+      100deg,
+      hsl(var(--primary-h) var(--primary-s) 56%) 10%,
+      hsl(calc(var(--primary-h) + 58) 72% 54%) 100%
+    );
+  }
+  .dark .gradient-text {
+    background-image: linear-gradient(
+      100deg,
+      hsl(var(--primary-h) var(--primary-s) 74%) 10%,
+      hsl(calc(var(--primary-h) + 58) 85% 70%) 100%
+    );
+  }
+
+  /* Lighter brand text on dark surfaces for readable contrast. */
+  .dark .text-primary {
+    color: hsl(var(--primary-h) var(--primary-s) 74%);
+  }
+
+  .gradient-warm {
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--warm)));
   }
 
   .gradient-bg {
@@ -300,51 +324,48 @@
 }
 
 @layer components {
-  .container-tight {
-    @apply mx-auto w-full max-w-5xl px-5 lg:px-8;
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
   }
 
-  /* Two-tone brand text gradient (headlines). Follows the picker; lighter
-     stops in dark mode so the end of a headline never fades out. */
-  .text-gradient,
-  .text-gradient-warm {
-    background-image: linear-gradient(
-      to right,
-      hsl(var(--primary-h) var(--primary-s) 58%),
-      hsl(var(--primary-h) var(--primary-s) 42%)
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .dark .text-gradient,
-  .dark .text-gradient-warm {
-    background-image: linear-gradient(
-      to right,
-      hsl(var(--primary-h) var(--primary-s) 74%),
-      hsl(var(--primary-h) var(--primary-s) 56%)
-    );
+  .step {
+    @apply py-14 md:py-20;
+    scroll-margin-top: 2rem;
   }
 
-  /* Glassmorphism surface */
-  .glass {
-    @apply border border-white/10 bg-white/70 backdrop-blur-xl dark:bg-white/5;
+  /* Workflow canvas background */
+  .dot-grid {
+    background-image: radial-gradient(hsl(var(--primary) / 0.2) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(50% 45% at 50% 0%, hsl(var(--primary) / 0.16), transparent 75%),
+      radial-gradient(30% 30% at 85% 25%, hsl(var(--warm) / 0.1), transparent 75%);
+  }
+
+  /* Data moving along an active wire */
+  .flow-edge {
+    stroke-dasharray: 7 5;
+    animation: flow-dash 0.8s linear infinite;
+  }
+  @keyframes flow-dash {
+    to {
+      stroke-dashoffset: -12;
+    }
+  }
+
+  /* Always-dark showcase panel (paired with the `dark` class). */
+  .feature-panel {
+    background:
+      radial-gradient(50% 70% at 100% 0%, hsl(var(--primary) / 0.28), transparent 70%),
+      radial-gradient(40% 60% at 0% 100%, hsl(var(--warm) / 0.12), transparent 70%),
+      hsl(var(--card));
   }
 
   /* Section eyebrow label */
   .eyebrow {
     @apply inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground;
-  }
-
-  /* Animated gradient mesh background — brand-tinted, follows the picker. */
-  .mesh-bg {
-    background-image:
-      radial-gradient(40% 40% at 15% 20%, hsl(var(--primary-h) var(--primary-s) 55% / 0.16) 0%, transparent 60%),
-      radial-gradient(45% 45% at 85% 15%, hsl(var(--primary-h) var(--primary-s) 45% / 0.16) 0%, transparent 60%),
-      radial-gradient(40% 40% at 70% 85%, hsl(var(--primary-h) var(--primary-s) 66% / 0.12) 0%, transparent 60%);
-  }
-
-  .card-hover {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
   }
 }

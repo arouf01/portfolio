@@ -35,13 +35,13 @@ const JsonFormatterSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="json-formatter" className="py-20 lg:py-32">
-      <div className="container mx-auto px-4" ref={ref}>
+    <section id="json-formatter" className="pb-20">
+      <div className="wrap" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="group relative overflow-hidden rounded-3xl border border-primary/10 bg-card p-8 shadow-card transition-shadow duration-300 hover:shadow-2xl hover:shadow-primary/10 sm:p-10 lg:p-12"
+          className="feature-panel dark relative overflow-hidden rounded-[2rem] border border-border p-6 text-foreground shadow-card-hover sm:p-10 lg:p-12"
         >
           {/* Brand-tinted glow (follows the theme color) */}
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />

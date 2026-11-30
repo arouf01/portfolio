@@ -21,7 +21,7 @@ const ThemeColorPicker = () => {
   if (!mounted) return null;
 
   return (
-    <div className="fixed bottom-5 left-5 z-40">
+    <div className="fixed bottom-4 left-4 z-40 sm:bottom-5 sm:left-5">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -145,7 +145,7 @@ const ThemeColorPicker = () => {
         onClick={() => setOpen((o) => !o)}
         aria-label="Customize theme"
         aria-expanded={open}
-        className="relative inline-flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background/90 text-primary shadow-lg backdrop-blur transition-transform hover:scale-105"
+        className="relative inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-border bg-background/90 text-primary shadow-lg backdrop-blur transition-transform hover:scale-105"
       >
         <Palette className="h-5 w-5" />
         {(isColorAuto || isModeAuto) && (

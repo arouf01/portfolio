@@ -1,149 +1,157 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { ExternalLink, Globe, Code, Utensils } from "lucide-react";
-import { Button } from "./ui/button";
+import { useRef, useState } from "react";
+import { useInView } from "framer-motion";
+import {
+  Boxes,
+  ClipboardList,
+  Clock,
+  FileText,
+  PhoneCall,
+  ShoppingBag,
+  type LucideIcon,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { FlowNode, Wire } from "./flow/FlowNode";
+import { useFlowRun } from "./flow/useFlowRun";
+import { Reveal, Step } from "./Section";
 
-const projects = [
+type Project = {
+  kind: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  flow: [string, string, string];
+};
+
+/* Client builds, as described in the client reviews in data/testimonials.ts. */
+const projects: Project[] = [
   {
-    title: "A1 Flows",
-    description:
-      "Professional IT services and solutions platform with modern design and seamless user experience.",
-    url: "https://a1flows.com",
-    icon: Globe,
-    tags: ["WordPress", "Web Design", "SEO"],
-    gradient: "from-primary to-primary/60",
+    kind: "Zoho Creator",
+    title: "RFQ Management System",
+    description: "A request-for-quotation management system built in Zoho Creator.",
+    icon: ClipboardList,
+    flow: ["Request", "Review", "Quote"],
   },
   {
-    title: "JSON Tools Platform",
-    description: "Developer-focused JSON Formatter and Viewer Online.",
-    url: "https://json.a1flows.com",
-    icon: Code,
-    tags: ["JavaScript", "React", "Tools"],
-    gradient: "from-secondary to-secondary/60",
+    kind: "Zoho Creator",
+    title: "Attendance Management App",
+    description:
+      "Worker check-in, check-out and reporting that makes tracking attendance much more efficient.",
+    icon: Clock,
+    flow: ["Check-in", "Check-out", "Report"],
   },
   {
-    title: "Food Menu Application",
+    kind: "Zoho Creator",
+    title: "Custom Order Creation App",
     description:
-      "A dynamic daily team meal management system where members can sign up, add their food items, and view the team’s meals through a beautiful, easy-to-use interface.",
-    url: "https://foodmenu.a1zohosolutions.com",
-    icon: Utensils,
-    tags: ["React", "UI/UX", "CMS"],
-    gradient: "from-primary to-secondary",
+      "A fast, user-friendly order app matched to the client's workflow, cutting down manual work.",
+    icon: ShoppingBag,
+    flow: ["Order entry", "Processing", "Completed"],
+  },
+  {
+    kind: "Zoho Creator",
+    title: "Site Materials Management",
+    description: "Inventory and material usage tracking across multiple projects.",
+    icon: Boxes,
+    flow: ["Stock", "Usage", "Project view"],
+  },
+  {
+    kind: "Zoho CRM",
+    title: "PDF Preview inside CRM",
+    description:
+      "A custom preview so the team can review documents before downloading or sending them.",
+    icon: FileText,
+    flow: ["CRM record", "Preview", "Send"],
+  },
+  {
+    kind: "Zoho CRM · API",
+    title: "Nexphone + Zoho CRM",
+    description: "Caller information is fetched automatically and leads are created for the sales team.",
+    icon: PhoneCall,
+    flow: ["Incoming call", "Caller lookup", "New lead"],
   },
 ];
 
-const Projects = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+/** The selected project's flow, replayed each time the selection changes. */
+function ProjectCanvas({ project }: { project: Project }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const { step, stateOf } = useFlowRun(3, 800, inView);
 
   return (
-    <section id="projects" className="py-24 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.1 }}
-              className="text-sm font-medium text-primary uppercase tracking-wider"
-            >
-              Portfolio
-            </motion.span>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.2 }}
-              className="text-3xl md:text-5xl font-bold mt-4 mb-6"
-            >
-              Recent <span className="gradient-text">Projects</span>
-            </motion.h2>
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={isInView ? { scaleX: 1 } : {}}
-              transition={{ delay: 0.3, duration: 0.5 }}
-              className="w-24 h-1 gradient-bg mx-auto rounded-full"
+    <div ref={ref} className="flex h-full flex-col">
+      <div className="dot-grid flex flex-1 flex-col items-center justify-center px-5 py-8">
+        {project.flow.map((label, i) => (
+          <div key={label} className="w-full max-w-[17rem]">
+            {i > 0 && <Wire active={step >= i} />}
+            <FlowNode
+              icon={project.icon}
+              kind={i === 0 ? "Trigger" : i === 1 ? "Action" : "Result"}
+              label={label}
+              state={stateOf(i)}
             />
           </div>
-
-          {/* Projects Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 40 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.3 + index * 0.15 }}
-                className="group"
-              >
-                <div className="glass-card rounded-2xl overflow-hidden h-full flex flex-col hover:scale-[1.03] transition-all duration-500">
-                  {/* Project Header */}
-                  <div
-                    className={`h-48 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}
-                  >
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <motion.div
-                        whileHover={{ scale: 1.1 }}
-                        className="w-20 h-20 bg-background/20 backdrop-blur-sm rounded-2xl flex items-center justify-center"
-                      >
-                        <project.icon className="w-10 h-10 text-primary-foreground" />
-                      </motion.div>
-                    </div>
-                    {/* Decorative elements */}
-                    <div className="absolute top-4 right-4 w-20 h-20 border border-primary-foreground/20 rounded-full" />
-                    <div className="absolute bottom-4 left-4 w-12 h-12 bg-primary-foreground/10 rounded-lg rotate-12" />
-                  </div>
-
-                  {/* Project Content */}
-                  <div className="p-6 flex flex-col flex-1">
-                    <h3 className="text-xl font-bold mb-3 group-hover:gradient-text transition-all">
-                      {project.title}
-                    </h3>
-                    <p className="text-muted-foreground mb-4 flex-1">
-                      {project.description}
-                    </p>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs px-3 py-1 rounded-full bg-muted text-muted-foreground"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* CTA Button */}
-                    <Button
-                      variant="outline"
-                      className="w-full group-hover:gradient-bg group-hover:text-primary-foreground group-hover:border-transparent transition-all"
-                      asChild
-                    >
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <span>Visit Site</span>
-                        <ExternalLink className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </a>
-                    </Button>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+        ))}
       </div>
-    </section>
+      <div className="border-t border-border p-6">
+        <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+          {project.kind}
+        </span>
+        <h3 className="mt-1 text-xl font-bold">{project.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+      </div>
+    </div>
+  );
+}
+
+const ProjectsSection = () => {
+  const [selected, setSelected] = useState(0);
+
+  return (
+    <Step
+      id="projects"
+      number={5}
+      name="Work"
+      title="Flows I've shipped"
+      lead="Real client builds. Select one to watch how it moves from trigger to result."
+    >
+      <Reveal className="grid overflow-hidden rounded-3xl border border-border bg-card shadow-card md:grid-cols-[1fr_1.1fr]">
+        <ul className="order-2 border-t border-border md:order-1 md:border-r md:border-t-0">
+          {projects.map((p, i) => {
+            const active = i === selected;
+            return (
+              <li key={p.title} className="border-b border-border last:border-b-0">
+                <button
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelected(i)}
+                  className={cn(
+                    "flex h-full w-full items-center gap-4 px-5 py-4 text-left transition-colors",
+                    active ? "bg-primary/10" : "hover:bg-muted",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
+                      active ? "gradient-bg text-primary-foreground" : "bg-muted text-muted-foreground",
+                    )}
+                  >
+                    <p.icon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold">{p.title}</span>
+                    <span className="block text-xs text-muted-foreground">{p.kind}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="order-1 min-h-[31rem] md:order-2" aria-live="polite">
+          <ProjectCanvas key={selected} project={projects[selected]} />
+        </div>
+      </Reveal>
+    </Step>
   );
 };
 
-export default Projects;
+export default ProjectsSection;

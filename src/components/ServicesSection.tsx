@@ -1,147 +1,107 @@
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { Zap, Code, Puzzle, Layers, Briefcase, Lightbulb } from "lucide-react";
+import {
+  ArrowRight,
+  Briefcase,
+  Code,
+  Layers,
+  Lightbulb,
+  Puzzle,
+  Zap,
+} from "lucide-react";
+import { Reveal, Step } from "./Section";
 
+/* Each service reads as a rule: when you have this need, this is what I do. */
 const services = [
   {
     icon: Zap,
+    when: "Standard Zoho apps don't fit your process",
     title: "Zoho Development",
-    description:
-      "Custom Zoho solutions with automation, custom modules, and business workflows tailored to your needs.",
-    skills: ["Zoho Creator", "Zoho Flow", "Custom Apps", "Automation"],
-  },
-  {
-    icon: Code,
-    title: "JavaScript & React",
-    description:
-      "Modern web applications using React, TypeScript, and cutting-edge frontend technologies.",
-    skills: ["React.js", "TypeScript", "Tailwind CSS", "Next.js"],
+    description: "Custom solutions with automation, custom modules and business workflows.",
+    tags: ["Zoho Creator", "Zoho Flow", "Custom Apps"],
   },
   {
     icon: Puzzle,
+    when: "Your tools don't talk to each other",
     title: "Zoho Integrations",
-    description:
-      "Seamlessly integrate Zoho with your existing systems, third-party apps, and custom solutions.",
-    skills: ["API Integration", "Webhooks", "Data Sync", "Third-party Apps"],
-  },
-  {
-    icon: Layers,
-    title: "WordPress Solutions",
-    description:
-      "Professional WordPress design, custom themes, plugins, and optimization for your business.",
-    skills: ["Theme Development", "Plugin Creation", "SEO", "Performance"],
+    description: "Connect Zoho with your existing systems and third-party apps.",
+    tags: ["API Integration", "Webhooks", "Data Sync"],
   },
   {
     icon: Briefcase,
+    when: "Your team repeats the same manual tasks",
     title: "Business Automation",
-    description:
-      "Streamline workflows, reduce manual tasks, and boost productivity with intelligent automation.",
-    skills: [
-      "Workflow Design",
-      "Process Automation",
-      "CRM Setup",
-      "Optimization",
-    ],
+    description: "Streamline workflows and cut manual work with practical automation.",
+    tags: ["Workflow Design", "CRM Setup", "Optimization"],
+  },
+  {
+    icon: Code,
+    when: "You need a web app of your own",
+    title: "JavaScript Web Apps",
+    description: "Modern web applications using React and Next.js, with Node.js and NestJS on the backend.",
+    tags: ["React", "Next.js", "Node.js", "NestJS"],
+  },
+  {
+    icon: Layers,
+    when: "Your website needs to look and work better",
+    title: "WordPress Solutions",
+    description: "WordPress design, custom themes, plugins and optimization.",
+    tags: ["Themes", "Plugins", "SEO"],
   },
   {
     icon: Lightbulb,
+    when: "You are unsure which direction to take",
     title: "Consulting & Strategy",
-    description:
-      "Expert guidance on technology solutions, system design, and digital transformation strategies.",
-    skills: [
-      "Technical Strategy",
-      "System Design",
-      "Best Practices",
-      "Training",
-    ],
+    description: "Guidance on technology choices, system design and digital transformation.",
+    tags: ["System Design", "Best Practices", "Training"],
   },
 ];
 
-const ServicesSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+const industries = ["E-Commerce", "Enterprise", "Startups", "Healthcare", "Finance", "Analytics"];
 
-  return (
-    <section
-      id="services"
-      className="py-20 lg:py-32 bg-muted/30 relative overflow-hidden"
-    >
-      <div className="container mx-auto px-4" ref={ref}>
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.1 }}
-            className="text-sm font-medium text-primary uppercase tracking-wider"
-          >
-            What I Offer
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.2 }}
-            className="text-3xl md:text-5xl font-bold mt-4 mb-6"
-          >
-            Services & <span className="gradient-text">Expertise</span>
-          </motion.h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : {}}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            className="w-24 h-1 gradient-bg mx-auto rounded-full"
-          />
-        </div>
+const ServicesSection = () => (
+  <Step
+    id="services"
+    number={4}
+    name="Services"
+    title="When this happens, I do that"
+    lead="Pick the situation that sounds like yours, or mix and match."
+  >
+    <ul className="overflow-hidden rounded-3xl border border-border bg-card">
+      {services.map((s) => (
+        <li key={s.title} className="border-b border-border last:border-b-0">
+          <Reveal className="group grid gap-4 p-5 transition-colors hover:bg-primary/[0.05] md:grid-cols-[1fr_auto_1.35fr] md:items-center md:gap-8 md:p-7">
+            <div>
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                When
+              </span>
+              <p className="mt-1 font-display text-lg font-medium leading-snug">{s.when}</p>
+            </div>
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-border text-muted-foreground transition-all group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+              <ArrowRight className="h-5 w-5 rotate-90 md:rotate-0" />
+            </span>
+            <div className="flex gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <s.icon className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="font-bold">{s.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {s.description}
+                </p>
+                <p className="mt-2 font-mono text-[11px] text-primary">{s.tags.join("  ·  ")}</p>
+              </div>
+            </div>
+          </Reveal>
+        </li>
+      ))}
+    </ul>
 
-        {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 40 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.3 + index * 0.1 }}
-                className="group"
-              >
-                <div className="glass-card rounded-2xl p-8 h-full transition-all duration-500 border border-primary/10 hover:border-primary/30">
-                  {/* Icon */}
-                  <motion.div className="mb-6">
-                    <div className="p-4 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-xl w-fit">
-                      <Icon className="w-8 h-8 text-primary" />
-                    </div>
-                  </motion.div>
-
-                  {/* Title */}
-                  <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-primary transition-colors">
-                    {service.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
-                    {service.description}
-                  </p>
-
-                  {/* Skills Tags */}
-                  <div className="flex flex-wrap gap-2">
-                    {service.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="text-xs px-3 py-1 bg-primary/10 text-primary rounded-full"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-};
+    <Reveal className="mt-6">
+      <p className="text-sm text-muted-foreground">
+        <span className="font-semibold text-foreground">Industries I work with:</span>{" "}
+        {industries.join(", ")}.
+      </p>
+    </Reveal>
+  </Step>
+);
 
 export default ServicesSection;

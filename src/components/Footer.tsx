@@ -1,44 +1,42 @@
-import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
+import { ExternalLink, Facebook, Github, Globe, Linkedin, MessageCircle } from "lucide-react";
+import Logo from "@/components/Logo";
+import { profile, social, whatsappUrl } from "@/data/site";
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
+const socials = [
+  { icon: Globe, href: social.website, label: "Website: a1flows.com" },
+  { icon: MessageCircle, href: whatsappUrl, label: "WhatsApp" },
+  { icon: Github, href: social.github, label: "GitHub" },
+  { icon: Linkedin, href: social.linkedin, label: "LinkedIn" },
+  { icon: ExternalLink, href: social.fiverr, label: "Fiverr" },
+  { icon: Facebook, href: social.facebook, label: "Facebook" },
+];
 
-  return (
-    <footer className="py-8 border-t border-border/50">
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-col md:flex-row justify-between items-center gap-4"
-        >
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <span>© {currentYear} Abdur Rouf. All rights reserved.</span>
-            <motion.span
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 1, repeat: Infinity }}
-            ></motion.span>
-          </div>
-
-          <motion.a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              document
-                .querySelector("#home")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="text-2xl font-bold font-display gradient-text"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Abdur Rouf
-          </motion.a>
-        </motion.div>
+const Footer = () => (
+  <footer className="border-t border-border pb-24 pt-8 sm:pb-8">
+    <div className="wrap flex flex-col items-center justify-between gap-5 md:flex-row md:px-20">
+      <div className="flex items-center gap-3 text-sm text-muted-foreground">
+        <Logo />
+        <span>
+          © {new Date().getFullYear()} {profile.name}. All rights reserved.
+        </span>
       </div>
-    </footer>
-  );
-};
+      <div className="flex gap-2">
+        {socials.map(({ icon: Icon, href, label }) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            title={label}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+          >
+            <Icon size={18} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;
