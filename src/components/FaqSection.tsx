@@ -1,9 +1,4 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ChevronDown } from "lucide-react";
 import { Reveal, Step } from "./Section";
 
 const faqs = [
@@ -21,7 +16,7 @@ const faqs = [
   },
   {
     q: "Do you build custom apps in Zoho Creator?",
-    a: "Yes. Past builds include RFQ management, attendance tracking, order creation and site materials management applications.",
+    a: "Yes, I develop custom business applications in Zoho Creator. Past builds include RFQ management, attendance tracking, order creation and site materials management applications.",
   },
   {
     q: "Do you also build websites?",
@@ -36,18 +31,17 @@ const faqs = [
 const FaqSection = () => (
   <Step id="faq" number={6} name="FAQ" title="Questions before we start">
     <Reveal>
-      <Accordion type="single" collapsible className="border-t border-border">
+      <div className="border-t border-border">
         {faqs.map((f) => (
-          <AccordionItem key={f.q} value={f.q}>
-            <AccordionTrigger className="gap-4 py-5 text-left font-display text-lg font-medium hover:text-primary hover:no-underline">
+          <details key={f.q} {...{ name: "faq" }} className="group border-b border-border">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-lg font-medium transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
               {f.q}
-            </AccordionTrigger>
-            <AccordionContent className="max-w-2xl text-base leading-relaxed text-muted-foreground">
-              {f.a}
-            </AccordionContent>
-          </AccordionItem>
+              <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <p className="max-w-2xl pb-5 leading-relaxed text-muted-foreground">{f.a}</p>
+          </details>
         ))}
-      </Accordion>
+      </div>
     </Reveal>
   </Step>
 );

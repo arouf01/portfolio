@@ -84,6 +84,7 @@ const ProcessSection = () => {
             <TabsContent
               key={s.title}
               value={String(i)}
+              forceMount
               className="mt-4 grid gap-6 rounded-3xl border border-border bg-card p-6 md:grid-cols-[1.4fr_1fr] md:p-8 data-[state=inactive]:hidden"
             >
               <div>

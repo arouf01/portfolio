@@ -175,8 +175,9 @@ const HeroSection = () => (
         {...rise(0.2)}
         className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
       >
-        I'm a Senior Zoho Developer in {profile.location}. I build CRM automations, Zoho Creator apps, API
-        integrations and websites for businesses worldwide.
+        I'm {profile.name}, a Senior Zoho Developer in {profile.location}. I build Zoho CRM
+        automations, Zoho Creator custom apps, API integrations and web applications for businesses
+        worldwide.
       </motion.p>
 
       <motion.div {...rise(0.28)} className="mt-8 flex flex-wrap items-center justify-center gap-3">

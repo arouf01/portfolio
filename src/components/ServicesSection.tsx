@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  ArrowUpRight,
   Briefcase,
   Code,
   Layers,
@@ -7,6 +8,7 @@ import {
   Puzzle,
   Zap,
 } from "lucide-react";
+import { social } from "@/data/site";
 import { Reveal, Step } from "./Section";
 
 /* Each service reads as a rule: when you have this need, this is what I do. */
@@ -14,43 +16,48 @@ const services = [
   {
     icon: Zap,
     when: "Standard Zoho apps don't fit your process",
-    title: "Zoho Development",
-    description: "Custom solutions with automation, custom modules and business workflows.",
+    title: "Zoho Creator Custom Apps",
+    page: "zoho-creator-development",
+    description: "Custom business applications with Deluge scripting, custom modules and workflows.",
     tags: ["Zoho Creator", "Zoho Flow", "Custom Apps"],
   },
   {
     icon: Puzzle,
     when: "Your tools don't talk to each other",
-    title: "Zoho Integrations",
-    description: "Connect Zoho with your existing systems and third-party apps.",
+    title: "Zoho API Integrations",
+    page: "zoho-api-integration",
+    description: "Connect Zoho CRM and other Zoho apps with your systems through APIs and webhooks.",
     tags: ["API Integration", "Webhooks", "Data Sync"],
   },
   {
     icon: Briefcase,
     when: "Your team repeats the same manual tasks",
-    title: "Business Automation",
-    description: "Streamline workflows and cut manual work with practical automation.",
+    title: "Zoho CRM Workflow Automation",
+    page: "zoho-automation-services",
+    description: "Business process automation with Zoho CRM workflows, Deluge functions and Zoho Flow.",
     tags: ["Workflow Design", "CRM Setup", "Optimization"],
   },
   {
     icon: Code,
     when: "You need a web app of your own",
-    title: "JavaScript Web Apps",
+    title: "Custom Web Applications",
+    page: "custom-development",
     description: "Modern web applications using React and Next.js, with Node.js and NestJS on the backend.",
     tags: ["React", "Next.js", "Node.js", "NestJS"],
   },
   {
     icon: Layers,
     when: "Your website needs to look and work better",
-    title: "WordPress Solutions",
-    description: "WordPress design, custom themes, plugins and optimization.",
+    title: "WordPress Design & Plugins",
+    description: "WordPress website design, custom themes, plugin development and SEO optimization.",
     tags: ["Themes", "Plugins", "SEO"],
   },
   {
     icon: Lightbulb,
     when: "You are unsure which direction to take",
-    title: "Consulting & Strategy",
-    description: "Guidance on technology choices, system design and digital transformation.",
+    title: "Zoho Consulting & Setup",
+    page: "zoho-one-consulting",
+    description: "Zoho One and CRM setup guidance, system design and team training.",
     tags: ["System Design", "Best Practices", "Training"],
   },
 ];
@@ -88,6 +95,18 @@ const ServicesSection = () => (
                   {s.description}
                 </p>
                 <p className="mt-2 font-mono text-[11px] text-primary">{s.tags.join("  ·  ")}</p>
+                {s.page && (
+                  <a
+                    href={`${social.website}/services/${s.page}/`}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${s.title}: details on A1 Flows`}
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    Details on A1 Flows
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                )}
               </div>
             </div>
           </Reveal>

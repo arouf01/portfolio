@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import {
+  ArrowUpRight,
   Boxes,
   ClipboardList,
   Clock,
@@ -9,6 +10,7 @@ import {
   ShoppingBag,
   type LucideIcon,
 } from "lucide-react";
+import { social } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { FlowNode, Wire } from "./flow/FlowNode";
 import { useFlowRun } from "./flow/useFlowRun";
@@ -20,6 +22,8 @@ type Project = {
   description: string;
   icon: LucideIcon;
   flow: [string, string, string];
+  /** Related article on a1flows.com (a general guide, not a write-up of this build). */
+  article?: { title: string; slug: string };
 };
 
 /* Client builds, as described in the client reviews in data/testimonials.ts. */
@@ -27,6 +31,7 @@ const projects: Project[] = [
   {
     kind: "Zoho Creator",
     title: "RFQ Management System",
+    article: { title: "Simplify RFQ management with Zoho Creator", slug: "simplify-rfq-management-zoho-creator" },
     description: "A request-for-quotation management system built in Zoho Creator.",
     icon: ClipboardList,
     flow: ["Request", "Review", "Quote"],
@@ -34,6 +39,7 @@ const projects: Project[] = [
   {
     kind: "Zoho Creator",
     title: "Attendance Management App",
+    article: { title: "How to build a custom app in Zoho Creator", slug: "custom-app-development-with-zoho-creator" },
     description:
       "Worker check-in, check-out and reporting that makes tracking attendance much more efficient.",
     icon: Clock,
@@ -42,6 +48,7 @@ const projects: Project[] = [
   {
     kind: "Zoho Creator",
     title: "Custom Order Creation App",
+    article: { title: "How to build a custom app in Zoho Creator", slug: "custom-app-development-with-zoho-creator" },
     description:
       "A fast, user-friendly order app matched to the client's workflow, cutting down manual work.",
     icon: ShoppingBag,
@@ -50,6 +57,7 @@ const projects: Project[] = [
   {
     kind: "Zoho Creator",
     title: "Site Materials Management",
+    article: { title: "How to build a custom app in Zoho Creator", slug: "custom-app-development-with-zoho-creator" },
     description: "Inventory and material usage tracking across multiple projects.",
     icon: Boxes,
     flow: ["Stock", "Usage", "Project view"],
@@ -65,6 +73,7 @@ const projects: Project[] = [
   {
     kind: "Zoho CRM · API",
     title: "Nexphone + Zoho CRM",
+    article: { title: "Zoho integration options: native, Flow, Deluge or API", slug: "zoho-integration-options" },
     description: "Caller information is fetched automatically and leads are created for the sales team.",
     icon: PhoneCall,
     flow: ["Incoming call", "Caller lookup", "New lead"],
@@ -98,6 +107,17 @@ function ProjectCanvas({ project }: { project: Project }) {
         </span>
         <h3 className="mt-1 text-xl font-bold">{project.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+        {project.article && (
+          <a
+            href={`${social.website}/${project.article.slug}/`}
+            target="_blank"
+            rel="noopener"
+            className="mt-4 inline-flex items-start gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Related guide: {project.article.title}
+            <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0" />
+          </a>
+        )}
       </div>
     </div>
   );
@@ -112,7 +132,7 @@ const ProjectsSection = () => {
       number={5}
       name="Work"
       title="Flows I've shipped"
-      lead="Real client builds. Select one to watch how it moves from trigger to result."
+      lead="Zoho Creator apps and Zoho CRM integrations built for clients. Select one to watch how it runs."
     >
       <Reveal className="grid overflow-hidden rounded-3xl border border-border bg-card shadow-card md:grid-cols-[1fr_1.1fr]">
         <ul className="order-2 border-t border-border md:order-1 md:border-r md:border-t-0">
@@ -147,7 +167,12 @@ const ProjectsSection = () => {
           })}
         </ul>
         <div className="order-1 min-h-[31rem] md:order-2" aria-live="polite">
-          <ProjectCanvas key={selected} project={projects[selected]} />
+          {projects.map((p, i) => (
+            <div key={p.title} hidden={i !== selected} className="h-full">
+              {/* re-keyed so the run replays each time it is selected */}
+              <ProjectCanvas key={String(i === selected)} project={p} />
+            </div>
+          ))}
         </div>
       </Reveal>
     </Step>
