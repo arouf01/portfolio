@@ -1,8 +1,17 @@
-import { ExternalLink, Facebook, Github, Globe, Linkedin, MessageCircle } from "lucide-react";
+import {
+  ExternalLink,
+  Facebook,
+  FileText,
+  Github,
+  Globe,
+  Linkedin,
+  MessageCircle,
+} from "lucide-react";
 import Logo from "@/components/Logo";
-import { profile, social, whatsappUrl } from "@/data/site";
+import { cvUrl, profile, social, whatsappUrl } from "@/data/site";
 
 const socials = [
+  { icon: FileText, href: cvUrl, label: "Download CV (PDF)" },
   { icon: Globe, href: social.website, label: "Website: a1flows.com" },
   { icon: MessageCircle, href: whatsappUrl, label: "WhatsApp" },
   { icon: Github, href: social.github, label: "GitHub" },

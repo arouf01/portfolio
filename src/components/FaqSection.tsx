@@ -19,8 +19,8 @@ const faqs = [
     a: "Yes, I develop custom business applications in Zoho Creator. Past builds include RFQ management, attendance tracking, order creation and site materials management applications.",
   },
   {
-    q: "Do you also build websites?",
-    a: "Yes. I design WordPress websites with custom themes and plugins, and I build web applications with React, Next.js, Node.js and NestJS.",
+    q: "Do you also build WordPress websites?",
+    a: "Yes. I design WordPress websites with Elementor and Breakdance, and extend them with custom CSS, HTML, JavaScript and PHP, custom themes and plugins. I also build web applications with React, Next.js, Node.js and NestJS.",
   },
   {
     q: "How do we get started?",
@@ -29,7 +29,7 @@ const faqs = [
 ];
 
 const FaqSection = () => (
-  <Step id="faq" number={6} name="FAQ" title="Questions before we start">
+  <Step id="faq" name="FAQ" title="Questions before we start">
     <Reveal>
       <div className="border-t border-border">
         {faqs.map((f) => (

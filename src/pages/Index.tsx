@@ -10,7 +10,6 @@ import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import FloatingWidgets from "@/components/FloatingWidgets";
-import Spine from "@/components/flow/Spine";
 
 const Index = () => {
   return (
@@ -18,15 +17,13 @@ const Index = () => {
       <Navbar />
       <main>
         <HeroSection />
-        <Spine>
-          <AboutSection />
-          <ProcessSection />
-          <SkillsSection />
-          <ServicesSection />
-          <ProjectsSection />
-          <FaqSection />
-          <ContactSection />
-        </Spine>
+        <AboutSection />
+        <ProcessSection />
+        <SkillsSection />
+        <ServicesSection />
+        <ProjectsSection />
+        <FaqSection />
+        <ContactSection />
         <JsonFormatterSection />
       </main>
       <Footer />

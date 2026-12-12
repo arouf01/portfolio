@@ -35,7 +35,7 @@ const JsonFormatterSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="json-formatter" className="pb-20">
+    <section id="json-formatter" className="pb-12 md:pb-16">
       <div className="wrap" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}

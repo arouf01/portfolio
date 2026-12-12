@@ -9,7 +9,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import ThemeColorPicker from "@/components/ThemeColorPicker";
-import DynamicFavicon from "@/components/DynamicFavicon";
 
 const queryClient = new QueryClient();
 
@@ -18,7 +17,6 @@ const App = ({ Router = BrowserRouter }: { Router?: ComponentType<{ children: Re
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <DynamicFavicon />
           <ThemeColorPicker />
           <Toaster />
           <Sonner />

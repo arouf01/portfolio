@@ -41,7 +41,7 @@ const ProcessSection = () => {
   return (
     <Step
       id="process"
-      number={2}
+     
       name="Process"
       title="How a project runs"
       lead="Four steps, so you always know what happens next. Select one to see the details."

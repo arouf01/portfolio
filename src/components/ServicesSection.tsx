@@ -48,9 +48,10 @@ const services = [
   {
     icon: Layers,
     when: "Your website needs to look and work better",
-    title: "WordPress Design & Plugins",
-    description: "WordPress website design, custom themes, plugin development and SEO optimization.",
-    tags: ["Themes", "Plugins", "SEO"],
+    title: "WordPress Web Design & Development",
+    description:
+      "WordPress websites built with Elementor and Breakdance, extended with custom CSS, HTML, JavaScript and PHP, plus custom themes, plugins and SEO.",
+    tags: ["Elementor", "Breakdance", "Custom PHP", "SEO"],
   },
   {
     icon: Lightbulb,
@@ -67,7 +68,7 @@ const industries = ["E-Commerce", "Enterprise", "Startups", "Healthcare", "Finan
 const ServicesSection = () => (
   <Step
     id="services"
-    number={4}
+   
     name="Services"
     title="When this happens, I do that"
     lead="Pick the situation that sounds like yours, or mix and match."

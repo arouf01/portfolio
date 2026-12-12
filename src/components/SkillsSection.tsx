@@ -24,7 +24,7 @@ const branches = [
   {
     icon: Code,
     title: "Programming",
-    skills: ["Deluge", "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "NestJS"],
+    skills: ["Deluge", "JavaScript", "TypeScript", "PHP", "React", "Next.js", "Node.js", "NestJS"],
   },
   {
     icon: Plug,
@@ -36,12 +36,14 @@ const branches = [
     title: "Web & Content",
     skills: [
       "WordPress",
+      "Elementor",
+      "Breakdance",
+      "Custom CSS, HTML & JS",
       "Theme Development",
       "Plugin Creation",
       "SEO",
       "Performance",
       "Tailwind CSS",
-      "Framer Motion",
     ],
   },
   {
@@ -54,7 +56,7 @@ const branches = [
 const SkillsSection = () => (
   <Step
     id="skills"
-    number={3}
+   
     name="Connected apps"
     title="Tools I plug together"
     lead="Built around the Zoho ecosystem, from Deluge scripts to full websites."

@@ -129,7 +129,7 @@ const ProjectsSection = () => {
   return (
     <Step
       id="projects"
-      number={5}
+     
       name="Work"
       title="Flows I've shipped"
       lead="Zoho Creator apps and Zoho CRM integrations built for clients. Select one to watch how it runs."

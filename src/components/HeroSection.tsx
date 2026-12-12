@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowRight,
   Bell,
+  Download,
   FileText,
   Github,
   Globe,
@@ -15,7 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { profile, scrollToSection, social } from "@/data/site";
+import { cvUrl, profile, scrollToSection, social } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { FlowNode, Wire } from "./flow/FlowNode";
 import { useFlowRun } from "./flow/useFlowRun";
@@ -162,7 +163,7 @@ const rise = (delay: number) => ({
 });
 
 const HeroSection = () => (
-  <section id="home" className="hero-glow pb-20 pt-28 md:pb-24 md:pt-32">
+  <section id="home" className="hero-glow pb-12 pt-36 md:pb-16 md:pt-48">
     <div className="wrap text-center">
       <motion.h1
         {...rise(0.12)}
@@ -176,7 +177,8 @@ const HeroSection = () => (
         className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
       >
         I'm {profile.name}, a Senior Zoho Developer in {profile.location}. I build Zoho CRM
-        automations, Zoho Creator custom apps, API integrations and web applications for businesses
+        automations, Zoho Creator custom apps and API integrations. I also design WordPress
+        websites with Elementor and Breakdance, and build web applications, for businesses
         worldwide.
       </motion.p>
 
@@ -198,6 +200,17 @@ const HeroSection = () => (
         >
           See my work
           <ArrowDown />
+        </Button>
+        <Button
+          asChild
+          variant="outline"
+          size="lg"
+          className="rounded-full bg-card font-semibold hover:border-primary hover:bg-card hover:text-primary"
+        >
+          <a href={cvUrl} target="_blank" rel="noopener noreferrer">
+            Download CV
+            <Download />
+          </a>
         </Button>
         <span className="flex gap-1">
           {[

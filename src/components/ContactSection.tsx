@@ -79,7 +79,7 @@ const ContactSection = () => {
   return (
     <Step
       id="contact"
-      number={7}
+     
       name="Your trigger"
       title="Start the flow"
       lead="Send a brief and it comes straight to me. Prefer chat? Use any direct channel."

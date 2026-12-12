@@ -20,6 +20,9 @@ export const social = {
   facebook: "https://www.facebook.com/dev.abdur.rouf/",
 };
 
+/** The CV PDF, hosted on the A1 Flows WordPress uploads. */
+export const cvUrl = "https://cms.a1flows.com/wp-content/uploads/2026/12/Abdur-Rouf-CV.pdf";
+
 export const navLinks = [
   { name: "About", href: "#about" },
   { name: "Process", href: "#process" },
