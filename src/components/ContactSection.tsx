@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -18,6 +18,14 @@ import { toast } from "sonner";
 import { profile, social, whatsappUrl } from "@/data/site";
 import { Reveal, Step } from "./Section";
 import { Wire } from "./flow/FlowNode";
+import TurnstileWidget from "./TurnstileWidget";
+
+// Cloudflare Turnstile site key (public by design); override at build time with
+// VITE_TURNSTILE_SITE_KEY. An empty key switches the check off. The flow behind
+// the webhook drops anything without a valid token, and the webhook always
+// answers "Accepted", so handleSubmit never sends without one.
+const TURNSTILE_SITE_KEY =
+  import.meta.env.VITE_TURNSTILE_SITE_KEY || "0x4AAAAAAG5-TMV_Hi1T4eAc";
 
 const contactLinks = [
   { icon: MessageCircle, label: "WhatsApp", value: profile.whatsappDisplay, href: whatsappUrl },
@@ -35,9 +43,29 @@ const ContactSection = () => {
     email: "",
     message: "",
   });
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileFailed, setTurnstileFailed] = useState(false);
+  // Bumped to mount a fresh widget (a token works only once).
+  const [turnstileRun, setTurnstileRun] = useState(0);
+
+  const handleTurnstileToken = useCallback((token: string | null) => {
+    setTurnstileToken(token);
+    if (token) setTurnstileFailed(false);
+  }, []);
+  const handleTurnstileFail = useCallback(() => setTurnstileFailed(true), []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      toast.error(
+        turnstileFailed
+          ? `The security check could not load. Please turn off any content blocker for this page, or email me at ${profile.email}.`
+          : `Please wait a moment for the security check to finish, then send again. If it keeps failing, email me at ${profile.email}.`,
+      );
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -52,6 +80,7 @@ const ContactSection = () => {
         message: formData.message,
         source: "Portfolio Contact Form",
         timestamp: new Date().toISOString(),
+        turnstileToken: turnstileToken ?? "",
       });
 
       await fetch(
@@ -73,6 +102,9 @@ const ContactSection = () => {
       toast.error("Failed to send message. Please try again later.");
     } finally {
       setIsSubmitting(false);
+      // The token is spent once the flow verifies it; get a fresh one.
+      setTurnstileToken(null);
+      setTurnstileRun((n) => n + 1);
     }
   };
 
@@ -138,6 +170,22 @@ const ContactSection = () => {
                 className="resize-none rounded-xl bg-background"
               />
             </div>
+            {TURNSTILE_SITE_KEY && (
+              <div className="sm:col-span-2">
+                <TurnstileWidget
+                  key={turnstileRun}
+                  siteKey={TURNSTILE_SITE_KEY}
+                  onToken={handleTurnstileToken}
+                  onFail={handleTurnstileFail}
+                />
+                {turnstileFailed && (
+                  <p role="alert" className="text-xs text-destructive">
+                    The security check could not load. Please turn off any content
+                    blocker for this page and reload, or email me at {profile.email}.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
