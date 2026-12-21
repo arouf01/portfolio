@@ -50,8 +50,11 @@ const TurnstileWidget = ({ siteKey, onToken, onFail }: Props) => {
         widgetId = window.turnstile.render(box.current, {
           sitekey: siteKey,
           theme: "auto",
-          // Stays out of the way unless Cloudflare needs the visitor to act.
-          appearance: "interaction-only",
+          // Always visible (logo and progress), so visitors can see the check run.
+          appearance: "always",
+          // The normal widget is 300px wide; use the compact one when the form
+          // is narrower than that (small phones) so it never overflows.
+          size: box.current.clientWidth < 300 ? "compact" : "normal",
           callback: (token: string) => onToken(token),
           "expired-callback": () => onToken(null),
           "error-callback": () => {
